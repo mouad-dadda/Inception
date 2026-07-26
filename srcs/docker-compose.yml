@@ -1,0 +1,67 @@
+services:
+  mariadb:
+    build: requirements/mariadb
+    container_name: mariadb
+    image: mariadb
+    restart: always
+    networks:
+      - 42network
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    env_file:
+      - ./.env
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  wordpress:
+    build: requirements/wordpress
+    container_name: wordpress
+    image: wordpress
+    restart: always
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    networks:
+      - 42network
+    volumes:
+      - wordpress_data:/var/www/html
+    env_file:
+      - ./.env
+
+  nginx:
+    build: requirements/nginx
+    container_name: nginx
+    image: nginx
+    restart: always
+    ports:
+      - "443:443"
+    depends_on:
+      - wordpress
+    networks:
+      - 42network
+    volumes:
+      - wordpress_data:/var/www/html
+    env_file:
+      - ./.env
+
+volumes:
+  wordpress_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/mdadda/data/wordpress
+  mariadb_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/mdadda/data/mariadb
+
+networks:
+  42network:
+    name: 42network
+    driver: bridge
