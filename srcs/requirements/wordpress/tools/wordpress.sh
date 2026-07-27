@@ -40,6 +40,14 @@ else
         --role=author \
         --user_pass="${WP_USER_PASSWORD}" \
         --allow-root
+
+    echo "Configuring Redis cache..."
+    wp-cli config set WP_REDIS_HOST redis  --allow-root
+    wp-cli config set WP_REDIS_PORT 6379 --raw  --allow-root
+
+    echo "Installing and enabling Redis plugin..."
+    wp-cli plugin install redis-cache --activate  --allow-root
+    wp-cli redis enable  --allow-root
 fi
 
 

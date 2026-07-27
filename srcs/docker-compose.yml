@@ -31,6 +31,14 @@ services:
     env_file:
       - ./.env
 
+  redis:
+    build: requirements/bonus/redis
+    container_name: redis
+    image: redis
+    restart: always
+    networks: 
+      - 42network
+
   nginx:
     build: requirements/nginx
     container_name: nginx
