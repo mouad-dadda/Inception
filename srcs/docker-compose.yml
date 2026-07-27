@@ -74,6 +74,17 @@ services:
     networks:
       - 42network
 
+  portainer:
+    build: requirements/bonus/portainer
+    container_name: portainer
+    image: portainer
+    restart: always
+    networks:
+      - 42network
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - portainer_data:/data
+
   nginx:
     build: requirements/nginx
     container_name: nginx
@@ -103,6 +114,8 @@ volumes:
       type: none
       o: bind
       device: /home/mdadda/data/mariadb
+  portainer_data:
+    name: portainer_data
 
 networks:
   42network:
