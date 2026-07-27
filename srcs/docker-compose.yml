@@ -66,6 +66,14 @@ services:
     depends_on:
       - mariadb
 
+  static_site:
+    build: requirements/bonus/static_site
+    container_name: static_site
+    image: static_site
+    restart: always
+    networks:
+      - 42network
+
   nginx:
     build: requirements/nginx
     container_name: nginx
