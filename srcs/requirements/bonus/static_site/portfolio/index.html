@@ -1,36 +1,90 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mouad's Space</title>
-    <style>
-      body {
-        background: #111;
-        color: #eee;
-        font-family: sans-serif;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        margin: 0;
-      }
-      .card {
-        text-align: center;
-        padding: 2rem;
-        border: 1px solid #333;
-        border-radius: 8px;
-        background: #161616;
-      }
-      h1 {
-        color: #00bcd4;
-      }
-    </style>
+    <title>Mouad Dadda | Full-Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              darkbg: "#0d0d0c",
+              cardbg: "#151513",
+              accent: "#a3b899",
+              premium: "#e6dfd3",
+            },
+          },
+        },
+      };
+    </script>
   </head>
-  <body>
-    <div class="card">
-      <h1>Inception Bonus</h1>
-      <p>Welcome to my static portfolio site running completely isolated.</p>
-    </div>
+  <body
+    class="bg-darkbg text-slate-200 font-sans antialiased selection:bg-accent selection:text-darkbg"
+  >
+    <header
+      class="fixed top-0 left-0 w-full bg-darkbg/80 backdrop-blur-md border-b border-slate-800 z-50 px-6 py-4"
+    >
+      <div class="max-w-5xl mx-auto flex justify-between items-center">
+        <a
+          href="#"
+          class="text-xl font-bold tracking-tight text-white hover:text-accent transition-colors"
+        >
+          MOUAD<span class="text-accent">.</span>DEV
+        </a>
+        <nav
+          class="flex items-center space-x-6 text-sm font-medium text-slate-400"
+        >
+          <a href="#about" class="hover:text-white transition-colors">About</a>
+          <a href="#projects" class="hover:text-white transition-colors"
+            >Projects</a
+          >
+          <a href="#skills" class="hover:text-white transition-colors"
+            >Skills</a
+          >
+          <a
+            href="mailto:contact@leetcp.tech"
+            class="px-4 py-2 bg-accent/10 border border-accent/30 text-accent rounded-md hover:bg-accent hover:text-darkbg transition-all font-semibold"
+          >
+            Contact
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <section
+      id="about"
+      class="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-20"
+    >
+      <div class="max-w-3xl space-y-6">
+        <h1
+          class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight"
+        >
+          Hi, I'm Mouad Dadda. <br />
+        </h1>
+
+        <div class="pt-4 flex justify-center space-x-4">
+          <a
+            href="#projects"
+            class="px-6 py-3 bg-white text-darkbg font-semibold rounded-md hover:bg-accent hover:text-darkbg transition-all duration-300 shadow-md"
+          >
+            View My Work
+          </a>
+          <a
+            href="#github"
+            target="_blank"
+            class="px-6 py-3 bg-cardbg border border-slate-700 rounded-md hover:border-slate-600 transition-all flex items-center space-x-2 text-slate-300"
+          >
+            <i class="fab fa-github text-lg"></i>
+            <span>GitHub Profile</span>
+          </a>
+        </div>
+      </div>
+    </section>
   </body>
 </html>
