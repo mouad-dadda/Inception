@@ -10,6 +10,11 @@ services:
       - mariadb_data:/var/lib/mysql
     env_file:
       - ./.env
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   wordpress:
     build: requirements/wordpress
@@ -17,7 +22,8 @@ services:
     image: wordpress
     restart: always
     depends_on:
-      - mariadb
+      mariadb:
+        condition: service_healthy
     networks:
       - 42network
     volumes:
